@@ -1,6 +1,11 @@
-# Real Estate Market Intelligence Platform: MLS Data Pipeline
+# Caster
 
-MLS data pipeline. Ingests manual CSV exports, normalizes inconsistent field formats, and stores canonical records with full snapshot history for point-in-time queries.
+Caster is a local-first MLS data pipeline for personal-use MLS subscribers.
+It ingests manual CSV exports, normalizes inconsistent field formats, and
+stores canonical records with full snapshot history for point-in-time
+market queries.
+
+**Status:** active
 
 ## Data handling and MLS compliance
 
@@ -43,24 +48,26 @@ CSV → Ingest → Validate → Normalize → Store → Snapshot → Aggregate
 | Snapshot | Append-only record written to `listing_snapshots` |
 | Aggregate | Query objects — read-only market signals |
 
-## Status
+## Build progress
 
 | Phase | Description | Status |
 |---|---|---|
-| 1 — Rails Scaffold + Schema | Rails app + all five migrations | ✅ Complete |
-| 2 — Feed Profile | `FeedProfile`, `FeedColumn`, validator | ✅ Complete |
-| 3 — Ingest Layer | `RawListing` model, `Ingester` service, Rake task | ✅ Complete |
-| 4 — Normalization Layer | `Normalizer`, `ListingNormalizer`, snapshots | ✅ Complete |
-| 5 — Aggregate Layer | `MarketSummaryQuery`, `PriceTrendQuery` | ✅ Complete |
-| 6 — Pipeline Wiring | `caster:run`, `caster:validate`, full pipeline wiring | ✅ Complete |
+| 1. Rails Scaffold + Schema | Rails app + all five migrations | Complete |
+| 2. Feed Profile | `FeedProfile`, `FeedColumn`, validator | Complete |
+| 3. Ingest Layer | `RawListing` model, `Ingester` service, Rake task | Complete |
+| 4. Normalization Layer | `Normalizer`, `ListingNormalizer`, snapshots | Complete |
+| 5. Aggregate Layer | `MarketSummaryQuery`, `PriceTrendQuery` | Complete |
+| 6. Pipeline Wiring | `caster:run`, `caster:validate`, full pipeline wiring | Complete |
 
-## Setup
+## Quick start
 
 ```bash
 bundle install
 rails db:create db:migrate
 rails db:seed
 ```
+
+See `CONTRIBUTING.md` for contribution guidelines.
 
 ## Usage
 
