@@ -349,16 +349,16 @@ either.
 
 These constraints apply to any agent working in this repository.
 
-**Write-first: interview-relevant code belongs to the project owner.**
-The owner writes all service objects, migrations, and test assertions
-themselves — this is deliberate, to keep those skills sharp rather than
-offload them.
+**Write-first: core domain logic belongs to the project maintainer.**
+The maintainer writes all service objects, migrations, and test
+assertions themselves. This keeps core domain logic owned by the
+maintainer rather than offloaded to agents.
 
 An agent may draft:
 - Config files (Rails config, CI config, `.rubocop.yml`, Docker/k8s manifests)
-- Test scaffolding *skeletons* — `describe`/`context` blocks, fixture
-  structure — but not the assertions inside them
-- DB seeds (`db/seeds.rb`) — data, not domain logic
+- Test scaffolding *skeletons*: `describe`/`context` blocks, fixture
+  structure, but not the assertions inside them
+- DB seeds (`db/seeds.rb`): data, not domain logic
 - Boilerplate (Gemfile entries, README updates, directory scaffolding)
 
 An agent must **never** write, in full or in a form that would just be
@@ -366,16 +366,16 @@ accepted as-is:
 - Service object bodies (`Ingester`, `Normalizer`, `ListingNormalizer`,
   `FeedProfileValidator`, a future `Pipeline` orchestrator, etc.)
 - Migrations
-- Test assertions (the `expect(...)` lines — scaffolding around them is fine)
+- Test assertions (the `expect(...)` lines; scaffolding around them is fine)
 
 **Rhythm: propose → review → micro-step.** Work in small proposed steps
 with an explicit pause between them for review, not large unreviewed
 jumps. Don't chain several implementation steps together and present
-them as one fait accompli — stop after each step and let the owner look
-before continuing.
+them as one fait accompli. Stop after each step and let the maintainer
+look before continuing.
 
 **`# TODO(owner): implement this` markers.** When a marker like this is
-left in code, it means that piece is the owner's to fill in. Never come
-back later and autonomously implement what a marker was holding open —
-it exists specifically to preserve that implementation path. Leave it
-alone unless explicitly asked to fill it in.
+left in code, it means that piece is the maintainer's to fill in. Never
+come back later and autonomously implement what a marker was holding
+open: it exists specifically to preserve that implementation path. Leave
+it alone unless explicitly asked to fill it in.
